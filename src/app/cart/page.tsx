@@ -7,9 +7,30 @@ import { ShoppingCart } from "lucide-react";
 import Link from "next/link";
 import { CartItem } from "@/components/cart-item";
 import { useCart } from "@/contexts/CartContext";
+import { useUser } from "@/contexts/UserContext";
+import { useRouter } from "next/navigation";
+import { useState } from "react";
+import { LoginModal } from "@/components/login-modal";
 
 export default function CartPage() {
   const { cartItems, subtotal, taxes, total } = useCart();
+  const { isLoggedIn, login } = useUser();
+  const router = useRouter();
+  const [isLoginModalOpen, setLoginModalOpen] = useState(false);
+
+  const handleCheckout = () => {
+    if (!isLoggedIn) {
+      setLoginModalOpen(true);
+    } else {
+      router.push('/checkout');
+    }
+  };
+  
+  const handleLoginSuccess = () => {
+    login({ id: '1', email: 'test@example.com' });
+    setLoginModalOpen(false);
+    router.push('/checkout');
+  };
 
   if (cartItems.length === 0) {
     return (
@@ -32,47 +53,54 @@ export default function CartPage() {
   }
 
   return (
-    <div className="grid md:grid-cols-3 gap-12">
-      <div className="md:col-span-2">
-        <h1 className="text-3xl font-bold tracking-tight mb-8 font-headline">Your Cart</h1>
-        <Card>
-          <CardContent className="p-0">
-             <div className="divide-y divide-border">
-                {cartItems.map(item => (
-                  <CartItem key={item.id} {...item} />
-                ))}
-             </div>
-          </CardContent>
-        </Card>
+    <>
+      <LoginModal 
+        isOpen={isLoginModalOpen} 
+        onClose={() => setLoginModalOpen(false)}
+        onLoginSuccess={handleLoginSuccess}
+      />
+      <div className="grid md:grid-cols-3 gap-12">
+        <div className="md:col-span-2">
+          <h1 className="text-3xl font-bold tracking-tight mb-8 font-headline">Your Cart</h1>
+          <Card>
+            <CardContent className="p-0">
+              <div className="divide-y divide-border">
+                  {cartItems.map(item => (
+                    <CartItem key={item.id} {...item} />
+                  ))}
+              </div>
+            </CardContent>
+          </Card>
+        </div>
+        <div>
+          <h2 className="text-2xl font-bold tracking-tight mb-8 font-headline">Order Summary</h2>
+          <Card>
+            <CardHeader>
+              <CardTitle>Summary</CardTitle>
+            </CardHeader>
+            <CardContent className="space-y-4">
+              <div className="flex justify-between">
+                <span>Subtotal</span>
+                <span>${subtotal.toFixed(2)}</span>
+              </div>
+              <div className="flex justify-between">
+                <span>Taxes</span>
+                <span>${taxes.toFixed(2)}</span>
+              </div>
+              <Separator />
+              <div className="flex justify-between font-bold text-lg">
+                <span>Total</span>
+                <span>${total.toFixed(2)}</span>
+              </div>
+            </CardContent>
+            <CardFooter>
+              <Button onClick={handleCheckout} className="w-full" size="lg">
+                Proceed to Checkout
+              </Button>
+            </CardFooter>
+          </Card>
+        </div>
       </div>
-      <div>
-        <h2 className="text-2xl font-bold tracking-tight mb-8 font-headline">Order Summary</h2>
-        <Card>
-          <CardHeader>
-            <CardTitle>Summary</CardTitle>
-          </CardHeader>
-          <CardContent className="space-y-4">
-            <div className="flex justify-between">
-              <span>Subtotal</span>
-              <span>${subtotal.toFixed(2)}</span>
-            </div>
-            <div className="flex justify-between">
-              <span>Taxes</span>
-              <span>${taxes.toFixed(2)}</span>
-            </div>
-            <Separator />
-            <div className="flex justify-between font-bold text-lg">
-              <span>Total</span>
-              <span>${total.toFixed(2)}</span>
-            </div>
-          </CardContent>
-          <CardFooter>
-            <Button asChild className="w-full" size="lg">
-              <Link href="/checkout">Proceed to Checkout</Link>
-            </Button>
-          </CardFooter>
-        </Card>
-      </div>
-    </div>
+    </>
   );
 }
