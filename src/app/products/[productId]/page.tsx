@@ -1,10 +1,50 @@
+'use client';
+
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Star, ShoppingCart } from "lucide-react";
 import Image from "next/image";
+import { useSessionTracking } from "@/contexts/SessionTrackingContext";
+import { useEffect } from "react";
+import { useCart } from "@/contexts/CartContext";
+
+const product = {
+  id: '1',
+  name: 'Product Name',
+  subtitle: 'Product Subtitle',
+  category: 'Category',
+  price: 99.99,
+  originalPrice: 129.99,
+  description: 'This is a placeholder description for the product. More details about the product\'s features, benefits, and specifications will be displayed here.',
+  imageUrl: 'https://picsum.photos/seed/1/600/600',
+  imageHint: 'product image'
+}
 
 export default function ProductPage({ params }: { params: { productId: string } }) {
+  const { trackProductViewStart, trackProductViewEnd } = useSessionTracking();
+  const { addToCart } = useCart();
+  const { trackCartEvent } = useSessionTracking();
+
+
+  useEffect(() => {
+    trackProductViewStart(params.productId);
+    return () => {
+      trackProductViewEnd(params.productId);
+    };
+  }, [params.productId, trackProductViewStart, trackProductViewEnd]);
+  
+  const handleAddToCart = () => {
+    addToCart({
+        id: params.productId,
+        name: product.name,
+        price: product.price,
+        imageUrl: `https://picsum.photos/seed/${params.productId}/600/600`,
+        imageHint: 'product image'
+    });
+    trackCartEvent({ type: 'add', productId: params.productId, quantity: 1 });
+  }
+
   return (
     <div className="grid md:grid-cols-2 gap-12">
       <div>
@@ -20,9 +60,9 @@ export default function ProductPage({ params }: { params: { productId: string } 
       </div>
       <div className="space-y-6">
         <div>
-          <Badge>Category</Badge>
-          <h1 className="text-4xl font-bold tracking-tight mt-2 font-headline">Product Name</h1>
-          <h2 className="text-2xl text-muted-foreground mt-1">Product Subtitle</h2>
+          <Badge>{product.category}</Badge>
+          <h1 className="text-4xl font-bold tracking-tight mt-2 font-headline">{product.name}</h1>
+          <h2 className="text-2xl text-muted-foreground mt-1">{product.subtitle}</h2>
         </div>
         
         <div className="flex items-center gap-2">
@@ -37,16 +77,16 @@ export default function ProductPage({ params }: { params: { productId: string } 
         </div>
 
         <p className="text-lg">
-          This is a placeholder description for the product. More details about the product's features, benefits, and specifications will be displayed here.
+          {product.description}
         </p>
 
         <div className="flex items-baseline gap-4">
-            <span className="text-3xl font-bold">$99.99</span>
-            <span className="text-xl text-muted-foreground line-through">$129.99</span>
+            <span className="text-3xl font-bold">${product.price.toFixed(2)}</span>
+            <span className="text-xl text-muted-foreground line-through">${product.originalPrice.toFixed(2)}</span>
         </div>
 
         <div className="flex gap-4">
-          <Button size="lg" className="flex-grow">
+          <Button size="lg" className="flex-grow" onClick={handleAddToCart}>
             <ShoppingCart className="mr-2 h-5 w-5" />
             Add to Cart
           </Button>

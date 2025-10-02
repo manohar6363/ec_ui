@@ -1,7 +1,11 @@
+'use client';
+
 import Image from "next/image";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Minus, Plus, X } from "lucide-react";
+import { useCart } from "@/contexts/CartContext";
+import { useSessionTracking } from "@/contexts/SessionTrackingContext";
 
 type CartItemProps = {
   id: string;
@@ -12,8 +16,22 @@ type CartItemProps = {
 };
 
 export function CartItem({ id, name, price, quantity, imageUrl }: CartItemProps) {
+  const { updateQuantity, removeFromCart } = useCart();
+  const { trackCartEvent } = useSessionTracking();
+
+  const handleQuantityChange = (newQuantity: number) => {
+    updateQuantity(id, newQuantity);
+    trackCartEvent({ type: 'update_quantity', productId: id, quantity: newQuantity });
+  };
+
+  const handleRemove = () => {
+    removeFromCart(id);
+    trackCartEvent({ type: 'remove', productId: id });
+  };
+
+
   return (
-    <div className="flex items-center gap-4 py-4">
+    <div className="flex items-center gap-4 py-4 px-6">
       <div className="relative h-24 w-24 rounded-lg overflow-hidden">
         <Image
           src={imageUrl}
@@ -27,18 +45,18 @@ export function CartItem({ id, name, price, quantity, imageUrl }: CartItemProps)
         <p className="text-muted-foreground">${price.toFixed(2)}</p>
       </div>
       <div className="flex items-center gap-2">
-        <Button variant="outline" size="icon" className="h-8 w-8">
+        <Button variant="outline" size="icon" className="h-8 w-8" onClick={() => handleQuantityChange(quantity - 1)}>
           <Minus className="h-4 w-4" />
         </Button>
         <Input type="number" value={quantity} className="w-16 text-center" readOnly />
-        <Button variant="outline" size="icon" className="h-8 w-8">
+        <Button variant="outline" size="icon" className="h-8 w-8" onClick={() => handleQuantityChange(quantity + 1)}>
           <Plus className="h-4 w-4" />
         </Button>
       </div>
       <p className="font-semibold w-20 text-right">
         ${(price * quantity).toFixed(2)}
       </p>
-      <Button variant="ghost" size="icon">
+      <Button variant="ghost" size="icon" onClick={handleRemove}>
         <X className="h-5 w-5" />
       </Button>
     </div>

@@ -1,17 +1,15 @@
+'use client';
+
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardFooter, CardHeader, CardTitle } from "@/components/ui/card";
 import { Separator } from "@/components/ui/separator";
 import { ShoppingCart } from "lucide-react";
 import Link from "next/link";
 import { CartItem } from "@/components/cart-item";
-
-const cartItems = [] as any[]; // Will be populated from backend
+import { useCart } from "@/contexts/CartContext";
 
 export default function CartPage() {
-  const subtotal = cartItems.reduce((acc, item) => acc + item.price * item.quantity, 0);
-  const taxes = subtotal * 0.08;
-  const total = subtotal + taxes;
-
+  const { cartItems, subtotal, taxes, total } = useCart();
 
   if (cartItems.length === 0) {
     return (
