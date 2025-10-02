@@ -5,6 +5,8 @@ import {
   Menu,
   Settings,
   ShoppingCart,
+  LogIn,
+  Package
 } from 'lucide-react';
 
 import { Button } from '@/components/ui/button';
@@ -19,9 +21,11 @@ import { Separator } from '@/components/ui/separator';
 
 const navLinks = [
   { href: '/', label: 'Home', icon: Home },
+  { href: '/products', label: 'Products', icon: Package },
   { href: '/categories', label: 'Categories', icon: LayoutGrid },
   { href: '/cart', label: 'Cart', icon: ShoppingCart },
   { href: '/settings', label: 'Settings', icon: Settings },
+  { href: '/login', label: 'Login', icon: LogIn },
 ];
 
 export function Header() {
@@ -38,6 +42,12 @@ export function Header() {
                     className="transition-colors hover:text-foreground/80 text-foreground"
                 >
                     Home
+                </Link>
+                <Link
+                    href="/products"
+                    className="transition-colors hover:text-foreground/80 text-foreground/60"
+                >
+                    Products
                 </Link>
                 <Link
                     href="/categories"
@@ -60,6 +70,12 @@ export function Header() {
                     <Link href="/settings">
                         <Settings className="h-5 w-5" />
                         <span className="sr-only">Settings</span>
+                    </Link>
+                </Button>
+                 <Button variant="ghost" size="icon" asChild>
+                    <Link href="/login">
+                        <LogIn className="h-5 w-5" />
+                        <span className="sr-only">Login</span>
                     </Link>
                 </Button>
             </nav>
