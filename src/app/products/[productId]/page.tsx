@@ -9,18 +9,9 @@ import { useEffect, useState } from "react";
 import { useCart } from "@/contexts/CartContext";
 import { useUser } from "@/contexts/UserContext";
 import { LoginModal } from "@/components/login-modal";
+import { getProductById, Product } from "@/lib/products";
+import { notFound } from 'next/navigation';
 
-const product = {
-  id: '1',
-  name: 'Product Name',
-  subtitle: 'Product Subtitle',
-  category: 'Category',
-  price: 99.99,
-  originalPrice: 129.99,
-  description: 'This is a placeholder description for the product. More details about the product\'s features, benefits, and specifications will be displayed here.',
-  imageUrl: 'https://picsum.photos/seed/1/600/600',
-  imageHint: 'product image'
-}
 
 export default function ProductPage({ params }: { params: { productId: string } }) {
   const { trackProductViewStart, trackProductViewEnd } = useSessionTracking();
@@ -28,28 +19,38 @@ export default function ProductPage({ params }: { params: { productId: string } 
   const { trackCartEvent } = useSessionTracking();
   const { isLoggedIn, login } = useUser();
   const [isLoginModalOpen, setLoginModalOpen] = useState(false);
-
+  const [product, setProduct] = useState<Product | null>(null);
 
   useEffect(() => {
-    trackProductViewStart(params.productId);
+    const fetchedProduct = getProductById(params.productId);
+    if (fetchedProduct) {
+      setProduct(fetchedProduct);
+      trackProductViewStart(params.productId);
+    } else {
+        // In a real app, you might want to navigate to a 404 page
+        // For now, we'll just log an error.
+        console.error("Product not found");
+        return notFound();
+    }
     return () => {
       trackProductViewEnd(params.productId);
     };
   }, [params.productId, trackProductViewStart, trackProductViewEnd]);
   
   const handleAddToCart = () => {
+    if (!product) return;
     if (!isLoggedIn) {
       setLoginModalOpen(true);
       return;
     }
     addToCart({
-        id: params.productId,
+        id: product.id,
         name: product.name,
         price: product.price,
-        imageUrl: `https://picsum.photos/seed/${params.productId}/600/600`,
-        imageHint: 'product image'
+        imageUrl: product.imageUrl,
+        imageHint: product.imageHint
     });
-    trackCartEvent({ type: 'add', productId: params.productId, quantity: 1 });
+    trackCartEvent({ type: 'add', productId: product.id, quantity: 1 });
   }
 
   const handleLoginSuccess = () => {
@@ -58,6 +59,9 @@ export default function ProductPage({ params }: { params: { productId: string } 
     handleAddToCart();
   };
 
+  if (!product) {
+      return <div>Loading...</div>; // Or a skeleton loader
+  }
 
   return (
     <>
@@ -70,11 +74,11 @@ export default function ProductPage({ params }: { params: { productId: string } 
         <div>
           <div className="aspect-square relative bg-muted rounded-lg">
             <Image
-              src={`https://picsum.photos/seed/${params.productId}/600/600`}
-              alt="Product image"
+              src={product.imageUrl}
+              alt={product.name}
               fill
               className="object-cover rounded-lg"
-              data-ai-hint="product image"
+              data-ai-hint={product.imageHint}
             />
           </div>
         </div>
@@ -82,7 +86,6 @@ export default function ProductPage({ params }: { params: { productId: string } 
           <div>
             <Badge>{product.category}</Badge>
             <h1 className="text-4xl font-bold tracking-tight mt-2 font-headline">{product.name}</h1>
-            <h2 className="text-2xl text-muted-foreground mt-1">{product.subtitle}</h2>
           </div>
           
           <div className="flex items-center gap-2">
@@ -102,7 +105,9 @@ export default function ProductPage({ params }: { params: { productId: string } 
 
           <div className="flex items-baseline gap-4">
               <span className="text-3xl font-bold">${product.price.toFixed(2)}</span>
-              <span className="text-xl text-muted-foreground line-through">${product.originalPrice.toFixed(2)}</span>
+              {product.originalPrice && (
+                <span className="text-xl text-muted-foreground line-through">${product.originalPrice.toFixed(2)}</span>
+              )}
           </div>
 
           <div className="flex gap-4">

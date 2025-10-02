@@ -1,3 +1,76 @@
 {
-  "placeholderImages": []
+  "placeholderImages": [
+    {
+      "id": "1",
+      "description": "A fresh apple",
+      "imageUrl": "https://images.unsplash.com/photo-1659262988364-1e0f6a2e35f4?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw5fHxhcHBsZSUyMGZydWl0fGVufDB8fHx8MTc1OTM5NDMzOHww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "apple fruit"
+    },
+    {
+      "id": "2",
+      "description": "A bunch of bananas",
+      "imageUrl": "https://images.unsplash.com/photo-1653184731979-8f9c0ebfd3ce?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw5fHxiYW5hbmElMjBmcnVpdHxlbnwwfHx8fDE3NTk0MTYwNjd8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "banana fruit"
+    },
+    {
+      "id": "3",
+      "description": "A loaf of bread",
+      "imageUrl": "https://images.unsplash.com/photo-1663904460424-91895028aa9e?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw3fHxicmVhZCUyMGxvYWZ8ZW58MHx8fHwxNzU5NDE2MDY4fDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "bread loaf"
+    },
+    {
+      "id": "4",
+      "description": "A carton of milk",
+      "imageUrl": "https://images.unsplash.com/photo-1574343193689-93e01f51291e?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwzfHxtaWxrJTIwY2FydG9ufGVufDB8fHx8MTc1OTM2OTY4OHww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "milk carton"
+    },
+    {
+      "id": "5",
+      "description": "A dozen eggs",
+      "imageUrl": "https://images.unsplash.com/photo-1660224286794-fc173fa9295c?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw5fHxlZ2dzJTIwY2FydG9ufGVufDB8fHx8MTc1OTMwOTAxM3ww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "eggs carton"
+    },
+    {
+      "id": "6",
+      "description": "A block of cheese",
+      "imageUrl": "https://images.unsplash.com/photo-1650420791064-d215608373ab?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw2fHxjaGVlc2UlMjBibG9ja3xlbnwwfHx8fDE3NTkzMDkwMTN8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "cheese block"
+    },
+    {
+      "id": "7",
+      "description": "Fresh tomatoes",
+      "imageUrl": "https://images.unsplash.com/photo-1657023102106-c3d9a4ca75dc?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw0fHx0b21hdG9lcyUyMHZlZ2V0YWJsZXxlbnwwfHx8fDE3NTk0MTYwNjd8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "tomatoes vegetable"
+    },
+    {
+      "id": "8",
+      "description": "A head of lettuce",
+      "imageUrl": "https://images.unsplash.com/photo-1722053092402-bce1182b63e4?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxMHx8bGV0dHVjZSUyMHZlZ2V0YWJsZXxlbnwwfHx8fDE3NTk0MTYwNjd8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "lettuce vegetable"
+    },
+    {
+      "id": "cat1",
+      "description": "Fruits category",
+      "imageUrl": "https://images.unsplash.com/photo-1715941873444-e8ec67753c98?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw4fHxmcnVpdHMlMjBhc3NvcnRtZW50fGVufDB8fHx8MTc1OTQxNjA2N3ww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "fruits assortment"
+    },
+    {
+      "id": "cat2",
+      "description": "Vegetables category",
+      "imageUrl": "https://images.unsplash.com/photo-1545269041-30215d6eef33?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwyfHx2ZWdldGFibGVzJTIwYXNzb3J0bWVudHxlbnwwfHx8fDE3NTk0MTYwNjh8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "vegetables assortment"
+    },
+    {
+      "id": "cat3",
+      "description": "Dairy category",
+      "imageUrl": "https://images.unsplash.com/photo-1529258283598-8d6fe60b27f4?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxMHx8ZGFpcnklMjBwcm9kdWN0c3xlbnwwfHx8fDE3NTkzMjk3MjR8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "dairy products"
+    },
+    {
+      "id": "cat4",
+      "description": "Bakery category",
+      "imageUrl": "https://images.unsplash.com/photo-1674770067314-296af21ad811?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxiYWtlcnklMjBicmVhZHxlbnwwfHx8fDE3NTk0MTYwNjd8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "bakery bread"
+    }
+  ]
 }
