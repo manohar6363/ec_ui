@@ -18,6 +18,7 @@ import {
 } from '@/components/ui/sheet';
 import { Logo } from '@/components/logo';
 import { Separator } from '@/components/ui/separator';
+import { AgentToggle } from '@/components/agent-toggle';
 
 const navLinks = [
   { href: '/', label: 'Home', icon: Home },
@@ -59,6 +60,7 @@ export function Header() {
         </div>
 
         <div className="flex items-center gap-4">
+            <AgentToggle />
             <nav className="hidden md:flex items-center gap-2">
                 <Button variant="ghost" size="icon" asChild>
                     <Link href="/cart">

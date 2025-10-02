@@ -6,6 +6,7 @@ import { Toaster } from '@/components/ui/toaster';
 import { CartProvider } from '@/contexts/CartContext';
 import { UserProvider } from '@/contexts/UserContext';
 import { SessionTrackingProvider } from '@/contexts/SessionTrackingContext';
+import { AgentProvider } from '@/contexts/AgentContext';
 
 export const metadata: Metadata = {
   title: 'Fresh Basket',
@@ -28,14 +29,16 @@ export default function RootLayout({
         <UserProvider>
           <CartProvider>
             <SessionTrackingProvider>
-              <Header />
-              <main className="flex-grow">
-                <div className="container mx-auto max-w-screen-2xl px-4 sm:px-6 lg:px-8 py-8 md:py-12">
-                  {children}
-                </div>
-              </main>
-              <Footer />
-              <Toaster />
+              <AgentProvider>
+                <Header />
+                <main className="flex-grow">
+                  <div className="container mx-auto max-w-screen-2xl px-4 sm:px-6 lg:px-8 py-8 md:py-12">
+                    {children}
+                  </div>
+                </main>
+                <Footer />
+                <Toaster />
+              </AgentProvider>
             </SessionTrackingProvider>
           </CartProvider>
         </UserProvider>
